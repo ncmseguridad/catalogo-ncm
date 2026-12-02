@@ -1,0 +1,2409 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NCM Seguridad Integral | Alarmas Ajax, Paradox y Cámaras IP en Mercedes y Soriano</title>
+  <meta name="description" content="Alarmas inalámbricas Ajax con Teclado Combi RFID, alarmas cableadas Paradox y cámaras IP Hikvision, Dahua y Ezviz en Mercedes y Soriano. Sin abonos mensuales. El equipo es 100% tuyo." />
+  <meta name="theme-color" content="#060a10" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-0: #05080f;
+      --bg-1: #0a101b;
+      --bg-2: #101827;
+      --surface: rgba(16, 24, 39, 0.72);
+      --surface-strong: rgba(18, 28, 45, 0.92);
+      --border: rgba(203, 226, 255, 0.12);
+      --border-hover: rgba(52, 245, 197, 0.42);
+      --mint: #34f5c5;
+      --mint-deep: #10b981;
+      --cyan: #38bdf8;
+      --ice: #f0f7ff;
+      --ice-dim: #a5b8d0;
+      --muted: #7b90ab;
+      --violet: #a78bfa;
+      --danger: #fb7185;
+      --warn: #fbbf24;
+      --iridescent: linear-gradient(135deg, #34f5c5 0%, #38bdf8 48%, #c4b5fd 100%);
+      --iridescent-soft: linear-gradient(135deg, rgba(52, 245, 197, 0.16) 0%, rgba(56, 189, 248, 0.14) 50%, rgba(167, 139, 250, 0.14) 100%);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --shadow-glow: 0 20px 60px -20px rgba(52, 245, 197, 0.22);
+      --max-w: 1180px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-0);
+      color: var(--ice);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient background mesh */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(600px 420px at 12% 8%, rgba(52, 245, 197, 0.10), transparent 65%),
+        radial-gradient(580px 420px at 88% 14%, rgba(56, 189, 248, 0.11), transparent 65%),
+        radial-gradient(520px 420px at 52% 86%, rgba(167, 139, 250, 0.08), transparent 65%),
+        linear-gradient(180deg, #05080f 0%, #070d17 50%, #05080f 100%);
+    }
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(240, 247, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(240, 247, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .container {
+      width: min(100% - 32px, var(--max-w));
+      margin-inline: auto;
+    }
+    section {
+      padding: 84px 0;
+      position: relative;
+    }
+
+    .text-gradient {
+      background: var(--iridescent);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mint);
+      background: rgba(52, 245, 197, 0.09);
+      border: 1px solid rgba(52, 245, 197, 0.24);
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      color: var(--ice);
+      margin-bottom: 12px;
+    }
+    .section-sub {
+      color: var(--ice-dim);
+      max-width: 660px;
+      font-size: 1.03rem;
+    }
+    .section-header {
+      margin-bottom: 40px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 22px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--iridescent);
+      color: #041016;
+      box-shadow: 0 10px 30px -10px rgba(52, 245, 197, 0.55);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px -8px rgba(52, 245, 197, 0.7);
+    }
+    .btn-glass {
+      background: rgba(240, 247, 255, 0.06);
+      color: var(--ice);
+      border-color: var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .btn-glass:hover {
+      background: rgba(240, 247, 255, 0.11);
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+    .btn-wa {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border-color: rgba(52, 245, 197, 0.35);
+    }
+    .btn-wa:hover {
+      background: rgba(16, 185, 129, 0.28);
+      transform: translateY(-2px);
+    }
+    .btn-sm { padding: 10px 16px; font-size: 0.88rem; border-radius: 11px; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      backdrop-filter: blur(18px);
+      background: rgba(5, 8, 15, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--iridescent-soft);
+      border: 1px solid rgba(52, 245, 197, 0.35);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+    .brand-name { font-family: 'Space Grotesk', sans-serif; font-size: 1.04rem; color: var(--ice); }
+    .brand-sub { font-size: 0.7rem; font-weight: 600; color: var(--mint); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ice-dim);
+    }
+    .nav-links a { transition: color 0.2s; }
+    .nav-links a:hover { color: var(--mint); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: rgba(240, 247, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--ice);
+      place-items: center;
+    }
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 72px 0 auto 0;
+      background: rgba(7, 11, 20, 0.97);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 20px;
+      z-index: 59;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(240, 247, 255, 0.04);
+      font-weight: 600;
+      color: var(--ice);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 72px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 42px;
+      align-items: center;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(52, 245, 197, 0.08);
+      border: 1px solid rgba(52, 245, 197, 0.28);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--mint);
+      margin-bottom: 18px;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 12px var(--mint);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.3); }
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.65rem);
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: var(--ice);
+    }
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--ice-dim);
+      max-width: 580px;
+      margin-bottom: 26px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .hero-meta-line {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .hero-meta-line strong { color: var(--ice-dim); }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      backdrop-filter: blur(12px);
+    }
+    .stat-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .stat-value {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ice);
+    }
+
+    /* Interactive Hero Console (Mobile + KeyPad Combi) */
+    .hero-console {
+      background: linear-gradient(160deg, rgba(16, 26, 44, 0.92), rgba(9, 14, 24, 0.95));
+      border: 1px solid rgba(52, 245, 197, 0.25);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-glow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-console::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: var(--iridescent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .console-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-size: 0.8rem;
+      color: var(--ice-dim);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(52, 245, 197, 0.14);
+      color: var(--mint);
+      border: 1px solid rgba(52, 245, 197, 0.3);
+      transition: all 0.25s ease;
+    }
+    .status-badge.disarmed {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .status-badge.night {
+      background: rgba(167, 139, 250, 0.16);
+      color: #ddd6fe;
+      border-color: rgba(167, 139, 250, 0.38);
+    }
+    .status-badge.alert {
+      background: rgba(251, 113, 133, 0.18);
+      color: #fda4af;
+      border-color: rgba(251, 113, 133, 0.45);
+    }
+    .phone-screen {
+      background: #070b14;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .phone-status-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .phone-status-desc {
+      font-size: 0.84rem;
+      color: var(--ice-dim);
+      margin-bottom: 14px;
+      min-height: 38px;
+    }
+    .phone-controls {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+    .ctrl-btn {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(240, 247, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--ice);
+      font-size: 0.83rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+    .ctrl-btn:hover { border-color: var(--border-hover); background: rgba(52, 245, 197, 0.08); }
+    .ctrl-btn.active {
+      background: rgba(52, 245, 197, 0.16);
+      border-color: var(--mint);
+      color: var(--mint);
+    }
+    .ctrl-btn.panic:hover, .ctrl-btn.panic.active {
+      background: rgba(251, 113, 133, 0.18);
+      border-color: var(--danger);
+      color: #fda4af;
+    }
+
+    /* KeyPad Combi mini card inside console */
+    .keypad-card {
+      background: rgba(240, 247, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .keypad-svg-wrap {
+      width: 96px;
+      flex-shrink: 0;
+    }
+    .keypad-info h4 { font-size: 0.92rem; margin-bottom: 3px; color: var(--ice); }
+    .keypad-info p { font-size: 0.78rem; color: var(--ice-dim); }
+    .rfid-btn {
+      margin-top: 8px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1px solid rgba(52, 245, 197, 0.35);
+      background: rgba(52, 245, 197, 0.1);
+      color: var(--mint);
+      transition: all 0.2s;
+    }
+    .rfid-btn:hover { background: rgba(52, 245, 197, 0.22); }
+
+    /* Promo Banner */
+    .promo-section { padding: 24px 0 64px; }
+    .promo-box {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      background: linear-gradient(135deg, rgba(16, 30, 48, 0.92), rgba(10, 18, 30, 0.96));
+      border: 1px solid rgba(52, 245, 197, 0.32);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: var(--shadow-glow);
+    }
+    .promo-box::after {
+      content: "2027";
+      position: absolute;
+      right: -12px;
+      bottom: -36px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 8.5rem;
+      font-weight: 800;
+      color: rgba(52, 245, 197, 0.045);
+      pointer-events: none;
+      line-height: 1;
+    }
+    .promo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--iridescent);
+      color: #041016;
+      margin-bottom: 14px;
+    }
+    .promo-box h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 10px; }
+    .promo-box p { color: var(--ice-dim); margin-bottom: 20px; max-width: 580px; }
+    .countdown-wrap {
+      background: rgba(5, 8, 15, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    .countdown-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mint);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .cd-cell {
+      background: rgba(240, 247, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+    }
+    .cd-num {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--ice);
+    }
+    .cd-unit { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+
+    /* Cards Grid */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      box-shadow: 0 18px 40px -22px rgba(52, 245, 197, 0.3);
+    }
+    .card-clickable { cursor: pointer; }
+    .card-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--mint);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 10px;
+    }
+    .card h3 { font-size: 1.22rem; margin-bottom: 10px; color: var(--ice); }
+    .card p { font-size: 0.93rem; color: var(--ice-dim); }
+    .card-link {
+      margin-top: auto;
+      padding-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--mint);
+    }
+
+    /* Packs Ajax (No Prices) */
+    .pack-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(16, 25, 42, 0.88), rgba(10, 16, 28, 0.92));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .pack-card:hover { transform: translateY(-4px); border-color: var(--border-hover); }
+    .pack-card.featured {
+      border-color: rgba(52, 245, 197, 0.48);
+      box-shadow: 0 22px 60px -26px rgba(52, 245, 197, 0.35);
+    }
+    .pack-ribbon {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: var(--iridescent);
+      color: #041016;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .pack-subtitle {
+      font-size: 0.86rem;
+      color: var(--cyan);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .pack-highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(52, 245, 197, 0.08);
+      border: 1px solid rgba(52, 245, 197, 0.22);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--mint);
+      margin-bottom: 18px;
+    }
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.91rem;
+      color: var(--ice-dim);
+    }
+    .check-list li::before {
+      content: "✓";
+      color: var(--mint);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .pack-footer-note {
+      margin-top: 22px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: rgba(240, 247, 255, 0.04);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--ice-dim);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Steps & Comparison */
+    .process-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .steps-stack { display: flex; flex-direction: column; gap: 14px; }
+    .step-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--iridescent-soft);
+      border: 1px solid rgba(52, 245, 197, 0.35);
+      color: var(--mint);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .step-item h4 { font-size: 1.02rem; margin-bottom: 4px; }
+    .step-item p { font-size: 0.9rem; color: var(--ice-dim); }
+
+    .compare-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .compare-table { width: 100%; border-collapse: collapse; height: 100%; }
+    .compare-table th, .compare-table td {
+      padding: 16px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table th {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: rgba(240, 247, 255, 0.03);
+    }
+    .compare-table th.ncm-col { color: var(--mint); }
+    .good { color: var(--mint); font-weight: 700; }
+    .bad { color: #fda4af; }
+
+    /* Savings Calculator */
+    .calc-box {
+      background: linear-gradient(145deg, rgba(14, 23, 39, 0.92), rgba(8, 13, 24, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .slider-wrap { margin: 20px 0 14px; }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+    .slider-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--mint);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--mint);
+      cursor: pointer;
+      height: 6px;
+    }
+    .calc-results {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .calc-tile {
+      background: rgba(5, 8, 15, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 14px;
+      text-align: center;
+    }
+    .calc-tile.highlight {
+      border-color: rgba(52, 245, 197, 0.45);
+      background: rgba(52, 245, 197, 0.07);
+    }
+    .calc-period {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .calc-amount {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ice);
+    }
+    .calc-tile.highlight .calc-amount { color: var(--mint); }
+    .calc-caption { font-size: 0.75rem; color: var(--ice-dim); margin-top: 4px; }
+
+    /* Interactive Floor Plan (Cobertura) */
+    .tabs {
+      display: inline-flex;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 16px;
+      background: rgba(240, 247, 255, 0.04);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 11px;
+      border: none;
+      background: transparent;
+      color: var(--ice-dim);
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--iridescent);
+      color: #041016;
+    }
+    .plan-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .blueprint-stage {
+      background: #070c16;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      position: relative;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .blueprint-svg { width: 100%; height: auto; max-height: 340px; }
+    .hotspot-node { cursor: pointer; transition: transform 0.2s ease; }
+    .hotspot-node:hover .hs-ring { stroke: var(--mint); stroke-width: 3; }
+    .hotspot-node.active .hs-core { fill: var(--mint); }
+    .plan-info {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .point-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .point-pill {
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: rgba(240, 247, 255, 0.04);
+      color: var(--ice-dim);
+      transition: all 0.2s;
+    }
+    .point-pill.active, .point-pill:hover {
+      border-color: var(--mint);
+      color: var(--mint);
+      background: rgba(52, 245, 197, 0.1);
+    }
+
+    /* Protected Area */
+    .sign-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+    .plaque-mockup {
+      background: linear-gradient(145deg, #0b1322, #05080f);
+      border: 2px solid var(--mint);
+      border-radius: 22px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px -20px rgba(52, 245, 197, 0.35);
+      position: relative;
+    }
+    .plaque-top {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      font-weight: 800;
+      color: var(--mint);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .plaque-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--ice);
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .plaque-badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 14px 0;
+    }
+    .plaque-badges span {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(52, 245, 197, 0.12);
+      color: var(--mint);
+    }
+    .plaque-footer {
+      font-size: 0.78rem;
+      color: var(--ice-dim);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      font-weight: 700;
+    }
+
+    /* Simulator */
+    .sim-buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .sim-btn {
+      text-align: left;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ice);
+      transition: all 0.2s;
+    }
+    .sim-btn strong { display: block; font-size: 0.96rem; margin-bottom: 3px; }
+    .sim-btn span { font-size: 0.8rem; color: var(--muted); }
+    .sim-btn.active, .sim-btn:hover {
+      border-color: var(--mint);
+      background: rgba(52, 245, 197, 0.09);
+    }
+    .sim-panel {
+      background: linear-gradient(145deg, rgba(14, 23, 39, 0.92), rgba(8, 13, 24, 0.95));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+    .sim-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .sim-metric {
+      background: rgba(5, 8, 15, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .sim-metric small {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--mint);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .sim-metric strong { font-size: 0.95rem; color: var(--ice); }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 880px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      padding: 19px 22px;
+      background: transparent;
+      border: none;
+      color: var(--ice);
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .faq-icon {
+      color: var(--mint);
+      font-size: 1.3rem;
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .faq-a-inner {
+      padding: 0 22px 20px;
+      color: var(--ice-dim);
+      font-size: 0.94rem;
+    }
+
+    /* Zone & Final CTA */
+    .zone-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .final-cta {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(16, 30, 48, 0.92), rgba(10, 18, 30, 0.96));
+      border: 1px solid rgba(52, 245, 197, 0.32);
+      border-radius: var(--radius-lg);
+      padding: 52px 28px;
+      box-shadow: var(--shadow-glow);
+    }
+    .final-cta h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); margin-bottom: 12px; }
+    .final-cta p { color: var(--ice-dim); max-width: 560px; margin: 0 auto 24px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 44px 0 96px;
+      background: rgba(5, 8, 15, 0.85);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+    .footer-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+      font-size: 0.9rem;
+      color: var(--ice-dim);
+    }
+    .footer-list a:hover { color: var(--mint); }
+    .terms-box {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .terms-toggle {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ice-dim);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .terms-content { display: none; line-height: 1.65; }
+    .terms-content.open { display: block; }
+    .terms-content p { margin-bottom: 8px; }
+
+    /* Floating Assistant Button & Modals */
+    .fab-assistant {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 70;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: var(--iridescent);
+      color: #041016;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border: none;
+      box-shadow: 0 14px 36px -8px rgba(52, 245, 197, 0.65);
+      transition: transform 0.2s ease;
+    }
+    .fab-assistant:hover { transform: translateY(-3px) scale(1.02); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(3, 6, 12, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      place-items: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-card {
+      width: min(100%, 540px);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #0b1220;
+      border: 1px solid rgba(52, 245, 197, 0.34);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 28px 80px -20px rgba(0, 0, 0, 0.85);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(240, 247, 255, 0.05);
+      color: var(--ice);
+      font-size: 1.15rem;
+    }
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+    .opt-btn {
+      padding: 13px 14px;
+      border-radius: 13px;
+      background: rgba(240, 247, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--ice);
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+    }
+    .opt-btn:hover, .opt-btn.selected {
+      border-color: var(--mint);
+      background: rgba(52, 245, 197, 0.12);
+      color: var(--mint);
+    }
+    .assistant-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .assistant-summary {
+      background: rgba(52, 245, 197, 0.07);
+      border: 1px solid rgba(52, 245, 197, 0.26);
+      border-radius: 14px;
+      padding: 15px;
+      font-size: 0.9rem;
+      color: var(--ice);
+      margin-bottom: 16px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid, .promo-box, .process-grid, .calc-box, .plan-grid, .sign-grid { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .sim-buttons { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 820px) {
+      .nav-links, .nav-actions .btn { display: none; }
+      .menu-toggle { display: grid; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      .calc-results, .sim-metrics { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      section { padding: 64px 0; }
+      .promo-box, .calc-box, .sign-grid { padding: 24px; }
+    }
+    @media (max-width: 480px) {
+      .grid-4, .option-grid, .phone-controls { grid-template-columns: 1fr; }
+      .fab-assistant span.fab-label { display: none; }
+      .fab-assistant { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 5.5V11.8C4 16.9 7.4 21.5 12 23C16.6 21.5 20 16.9 20 11.8V5.5L12 2Z" stroke="#34f5c5" stroke-width="2" fill="rgba(52,245,197,0.12)"/>
+            <path d="M9 12.2L11.2 14.4L15.6 9.8" stroke="#f0f7ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">NCM Seguridad Integral</span>
+          <span class="brand-sub">Mercedes · Soriano</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#promo">Promo 10/12</a>
+        <a href="#soluciones">Soluciones</a>
+        <a href="#packs">Packs Ajax</a>
+        <a href="#espacios">Espacios</a>
+        <a href="#ahorro">Ahorro</a>
+        <a href="#marcas">Marcas</a>
+        <a href="#respuesta">Simulador</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-primary btn-sm" onclick="openAssistant()">Cotizar ahora</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#promo" onclick="closeMobileMenu()">Promo 10/12 · 15% OFF</a>
+    <a href="#soluciones" onclick="closeMobileMenu()">Soluciones</a>
+    <a href="#packs" onclick="closeMobileMenu()">Packs Ajax</a>
+    <a href="#espacios" onclick="closeMobileMenu()">Cobertura Interactiva</a>
+    <a href="#ahorro" onclick="closeMobileMenu()">Calculadora de Ahorro</a>
+    <a href="#marcas" onclick="closeMobileMenu()">Marcas Certificadas</a>
+    <a href="#respuesta" onclick="closeMobileMenu()">Simulador de Respuesta</a>
+    <a href="#faq" onclick="closeMobileMenu()">Preguntas Frecuentes</a>
+    <button class="btn btn-primary" onclick="closeMobileMenu(); openAssistant();">Cotizar ahora</button>
+  </div>
+
+  <!-- HERO -->
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">
+            <span class="pulse-dot"></span>
+            Sistemas completos con instalación incluida en Mercedes y Soriano
+          </div>
+          <h1>Alarmas inalámbricas <span class="text-gradient">Ajax</span>, cableadas Paradox y cámaras IP. Sin abonos mensuales.</h1>
+          <p class="hero-lead">
+            Instalación prolija para casas, apartamentos y comercios. El equipo es <strong>100% tuyo</strong>, con control total desde tu celular y sin contratos de permanencia.
+          </p>
+
+          <div class="hero-ctas">
+            <button class="btn btn-primary" onclick="openAssistant()">Armar mi consulta</button>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/59893519215?text=Hola%20NCM%2C%20quisiera%20recibir%20asesoramiento%20y%20cotizaci%C3%B3n%20para%20mi%20propiedad.">
+              Consultar por WhatsApp
+            </a>
+          </div>
+
+          <p class="hero-meta-line">
+            <strong>Contacto directo:</strong> 093 519 215 · <strong>Alarma Inalámbrica:</strong> Ajax (única línea) · <strong>Alarma Cableada:</strong> Paradox · <strong>Cámaras:</strong> Hikvision, Dahua y Ezviz
+          </p>
+
+          <div class="hero-stats">
+            <div class="stat-card">
+              <div class="stat-label">Ubicación</div>
+              <div class="stat-value">Mercedes / Soriano</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Abono mensual</div>
+              <div class="stat-value">$0 / mes · 100% tuyo</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Garantía y postventa</div>
+              <div class="stat-value">1 año + visita a los 6m</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Financiación</div>
+              <div class="stat-value">Hasta 12 cuotas MP</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Control Simulator -->
+        <aside class="hero-console" aria-label="Simulador de control móvil y Teclado Combi Ajax">
+          <div class="console-top">
+            <span>Control en vivo · App Ajax</span>
+            <span class="status-badge" id="phoneBadge">● Sistema Armado</span>
+          </div>
+
+          <div class="phone-screen">
+            <div class="phone-status-title" id="phoneTitle">Protección Total Activa</div>
+            <div class="phone-status-desc" id="phoneDesc">Hub 2 (4G) en línea · Sensores activos y notificación instantánea en tu celular.</div>
+            <div class="phone-controls">
+              <button class="ctrl-btn active" id="btnArm" onclick="setPhoneState('armed')">🛡️ Armar</button>
+              <button class="ctrl-btn" id="btnDisarm" onclick="setPhoneState('disarmed')">🔓 Desarmar</button>
+              <button class="ctrl-btn" id="btnNight" onclick="setPhoneState('night')">🌙 Modo Noche</button>
+              <button class="ctrl-btn panic" id="btnPanic" onclick="setPhoneState('panic')">🚨 Pánico</button>
+            </div>
+          </div>
+
+          <div class="keypad-card">
+            <div class="keypad-svg-wrap" aria-hidden="true">
+              <svg viewBox="0 0 140 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="4" width="132" height="80" rx="18" fill="#f2f6fb" stroke="#cbd5e1" stroke-width="2"/>
+                <circle cx="22" cy="22" r="4" fill="#64748b"/>
+                <path d="M36 33C33 36 33 42 36 45M41 36C39.5 38 39.5 40 41 42M54 33C57 36 57 42 54 45M49 36C50.5 38 50.5 40 49 42" stroke="#64748b" stroke-width="1.6" stroke-linecap="round"/>
+                <circle id="kpLed" cx="84" cy="15" r="2.2" fill="#10b981"/>
+                <circle cx="98" cy="15" r="1.8" fill="#94a3b8"/>
+                <circle cx="112" cy="15" r="1.8" fill="#94a3b8"/>
+                <circle cx="124" cy="15" r="1.8" fill="#94a3b8"/>
+                <g fill="#334155" font-family="sans-serif" font-size="8.5" font-weight="700" text-anchor="middle">
+                  <text x="84" y="34">1</text><text x="103" y="34">2</text><text x="122" y="34">3</text>
+                  <text x="84" y="48">4</text><text x="103" y="48">5</text><text x="122" y="48">6</text>
+                  <text x="84" y="62">7</text><text x="103" y="62">8</text><text x="122" y="62">9</text>
+                  <text x="84" y="75">C</text><text x="103" y="75">0</text><text x="122" y="75">*</text>
+                </g>
+              </svg>
+            </div>
+            <div class="keypad-info">
+              <h4>Teclado Inalámbrico Combi RFID</h4>
+              <p>Incluido en nuestros packs Ajax. Armá o desarmá con código, llavero Tag o tarjeta Pass sin usar el celular.</p>
+              <button class="rfid-btn" onclick="tapRfid()">📡 Probar acercar tarjeta RFID</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PROMO -->
+    <section id="promo" class="promo-section">
+      <div class="container">
+        <div class="promo-box">
+          <div>
+            <span class="promo-badge">Hasta el 10 de diciembre de 2026 · 15% OFF</span>
+            <h2>Recibí <span class="text-gradient">2027</span> protegido con 15% OFF</h2>
+            <p>
+              Descuento por pago contado o transferencia en sistemas completos de alarmas inalámbricas <strong>Ajax</strong>, cableadas <strong>Paradox</strong> o cámaras IP con instalación incluida.
+            </p>
+            <div class="hero-ctas" style="margin-bottom:0;">
+              <button class="btn btn-primary" onclick="openAssistant('promo')">Reservar 15% OFF</button>
+              <a class="btn btn-glass" target="_blank" rel="noopener" href="https://wa.me/59893519215?text=Hola%20NCM%2C%20quiero%20aprovechar%20el%2015%25%20OFF%20vigente%20hasta%20el%2010%20de%20diciembre.">Consultar promo</a>
+            </div>
+          </div>
+
+          <div class="countdown-wrap">
+            <div class="countdown-label" id="countdownLabel">La promoción termina en:</div>
+            <div class="countdown-grid" id="countdownGrid">
+              <div class="cd-cell"><span class="cd-num" id="cdDays">00</span><span class="cd-unit">Días</span></div>
+              <div class="cd-cell"><span class="cd-num" id="cdHours">00</span><span class="cd-unit">Horas</span></div>
+              <div class="cd-cell"><span class="cd-num" id="cdMins">00</span><span class="cd-unit">Min</span></div>
+              <div class="cd-cell"><span class="cd-num" id="cdSecs">00</span><span class="cd-unit">Seg</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUCIONES -->
+    <section id="soluciones">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Soluciones</span>
+          <h2 class="section-title">Protección pensada a <span class="text-gradient">tu medida.</span></h2>
+          <p class="section-sub">Tocá cualquier tarjeta para armar tu consulta rápida y recibir un presupuesto personalizado sin compromiso.</p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card card-clickable" onclick="openAssistant('Alarma inalámbrica Ajax')">
+            <span class="card-tag">01 · Línea Inalámbrica Exclusiva</span>
+            <h3>Alarmas Ajax</h3>
+            <p>Tecnología europea sin cables a la vista ni polvo. Control total desde el celular, teclado Combi con lector RFID, respaldo 4G y $0 abono mensual.</p>
+            <span class="card-link">Consultar Ajax →</span>
+          </article>
+
+          <article class="card card-clickable" onclick="openAssistant('Alarma cableada Paradox')">
+            <span class="card-tag">02 · Línea Cableada Profesional</span>
+            <h3>Alarmas Paradox</h3>
+            <p>Centrales cableadas Paradox Spectra SP para propiedades con ductos embutidos, canalización prolija o actualización de sistemas cableados existentes.</p>
+            <span class="card-link">Consultar Paradox →</span>
+          </article>
+
+          <article class="card card-clickable" onclick="openAssistant('Videovigilancia 24/7')">
+            <span class="card-tag">03 · PoE o Wi-Fi</span>
+            <h3>Videovigilancia 24/7</h3>
+            <p>Grabación local continua con NVR y disco dedicado o cámaras Wi-Fi (Hikvision, Dahua y Ezviz), visión nocturna a color y acceso en vivo desde tu celular.</p>
+            <span class="card-link">Consultar Cámaras →</span>
+          </article>
+
+          <article class="card card-clickable" onclick="openAssistant('Postventa y garantía Soriano')">
+            <span class="card-tag">04 · Respaldo Soriano</span>
+            <h3>Postventa real</h3>
+            <p>1 año de garantía en equipos nuevos, 6 meses en instalación, visita técnica sin costo a los 6 meses y opción de 1.er cambio de pilas incluido.</p>
+            <span class="card-link">Consultar Respaldo →</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKS AJAX LLAVE EN MANO (SIN PRECIOS) -->
+    <section id="packs">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Alarmas Inalámbricas Ajax</span>
+          <h2 class="section-title">Packs llave en mano con <span class="text-gradient">Teclado Combi RFID.</span></h2>
+          <p class="section-sub">Cada sistema se adapta a los accesos y ambientes reales de tu propiedad. Todos los packs incluyen instalación profesional en Mercedes y Soriano y cotización transparente a medida.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="pack-card">
+            <span class="card-tag">Pack 1 · 3 Zonas</span>
+            <h3>Hogar Esencial</h3>
+            <div class="pack-subtitle">Ideal para apartamentos y casas compactas</div>
+            <div class="pack-highlight">📡 Incluye Teclado Inalámbrico Combi (RFID)</div>
+            <ul class="check-list">
+              <li>Central Ajax Hub 2 (4G): Ethernet + doble SIM + batería hasta 15 h</li>
+              <li>1 sensor magnético de abertura DoorProtect</li>
+              <li>2 sensores de movimiento MotionProtect (inmunes a mascotas)</li>
+              <li>Teclado inalámbrico con lector de tarjetas/tags Keypad Combi</li>
+              <li>Sirena interior HomeSiren + control remoto SpaceControl</li>
+              <li>Instalación limpia, configuración en celular y cartel disuasorio</li>
+            </ul>
+            <a class="btn btn-glass" style="margin-top:auto;" target="_blank" rel="noopener" href="https://wa.me/59893519215?text=Hola%20NCM%2C%20quisiera%20cotizar%20el%20Pack%201%20Hogar%20Esencial%20Ajax%20con%20Teclado%20Combi.">
+              Solicitar cotización →
+            </a>
+          </article>
+
+          <article class="pack-card featured">
+            <span class="pack-ribbon">Más elegido</span>
+            <span class="card-tag">Pack 2 · 4 Zonas + Exterior</span>
+            <h3>Casa Completa</h3>
+            <div class="pack-subtitle">Protección integral interior y disuasión exterior</div>
+            <div class="pack-highlight">📡 Incluye Teclado Inalámbrico Combi (RFID)</div>
+            <ul class="check-list">
+              <li>Central Ajax Hub 2 (4G): Ethernet + doble SIM + batería hasta 15 h</li>
+              <li>1 sensor magnético de abertura DoorProtect</li>
+              <li>3 sensores de movimiento MotionProtect (inmunes a mascotas)</li>
+              <li>Teclado inalámbrico con lector de tarjetas/tags Keypad Combi</li>
+              <li>Sirena exterior StreetSiren (113 dB + flash LED de alta visibilidad)</li>
+              <li>Control remoto SpaceControl + instalación completa y visita a los 6m</li>
+            </ul>
+            <a class="btn btn-primary" style="margin-top:auto;" target="_blank" rel="noopener" href="https://wa.me/59893519215?text=Hola%20NCM%2C%20quisiera%20cotizar%20el%20Pack%202%20Casa%20Completa%20Ajax%20con%20Teclado%20Combi.">
+              Cotizar Casa Completa →
+            </a>
+          </article>
+
+          <article class="pack-card">
+            <span class="card-tag">Pack 3 · Fotoverificación</span>
+            <h3>Comercio / Premium</h3>
+            <div class="pack-subtitle">Confirmación visual al instante en tu celular</div>
+            <div class="pack-highlight">📡 Incluye Teclado Inalámbrico Combi (RFID)</div>
+            <ul class="check-list">
+              <li>Central Ajax Hub 2 (doble SIM + Ethernet + protocolo Wings)</li>
+              <li>1 sensor con cámara MotionCam (fotos en segundos ante disparo)</li>
+              <li>1 sensor magnético DoorProtect + 1 sensor MotionProtect</li>
+              <li>Teclado inalámbrico con lector de tarjetas/tags Keypad Combi</li>
+              <li>Sirena exterior StreetSiren + control remoto SpaceControl</li>
+              <li>Instalación profesional, capacitación y soporte local directo</li>
+            </ul>
+            <a class="btn btn-glass" style="margin-top:auto;" target="_blank" rel="noopener" href="https://wa.me/59893519215?text=Hola%20NCM%2C%20quisiera%20cotizar%20el%20Pack%203%20Fotoverificaci%C3%B3n%20Ajax%20con%20Teclado%20Combi.">
+              Solicitar cotización →
+            </a>
+          </article>
+        </div>
+
+        <div class="pack-footer-note">
+          <span><strong>Personalizable 100%:</strong> Podés sumar llaveros Tag, tarjetas Pass DESFire, más sensores o actualizar a <strong>Hub 2 Plus</strong> (con Wi-Fi integrado). También consultá por la opción con 1.er recambio de pilas incluido.</span>
+          <button class="btn btn-wa btn-sm" onclick="openAssistant('Armar pack a medida')">Armar mi pack a medida</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO TRABAJAMOS + COMPARATIVA -->
+    <section id="proceso">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Cómo trabajamos</span>
+          <h2 class="section-title">Simple, claro y <span class="text-gradient">sin vueltas.</span></h2>
+          <p class="section-sub">Desde el relevamiento inicial hasta la puesta en marcha y el respaldo directo en Soriano.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="steps-stack">
+            <div class="step-item">
+              <div class="step-num">01</div>
+              <div>
+                <h4>Relevamiento a medida</h4>
+                <p>Evaluamos accesos, aberturas y zonas críticas de tu casa, apartamento o comercio para cubrir lo que realmente importa.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">02</div>
+              <div>
+                <h4>Presupuesto transparente</h4>
+                <p>Definimos juntos la combinación justa en alarmas (Ajax inalámbrica o Paradox cableada) y cámaras (Hikvision, Dahua o Ezviz), sin costos ocultos.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">03</div>
+              <div>
+                <h4>Instalación limpia y postventa</h4>
+                <p>Dejamos todo operativo, configurado en tu celular y probado con vos. Incluye 1 año de garantía en equipos, 6 meses en instalación y visita técnica sin costo a los 6 meses.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-card">
+            <table class="compare-table" aria-label="Comparativa sistema propio NCM frente a sistemas con abono">
+              <thead>
+                <tr>
+                  <th>Diferencia</th>
+                  <th class="ncm-col">Sistema propio NCM</th>
+                  <th>Con abono mensual</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Cuota mensual</strong></td>
+                  <td class="good">✓ $0 para siempre</td>
+                  <td class="bad">× Sube cada año</td>
+                </tr>
+                <tr>
+                  <td><strong>Propiedad</strong></td>
+                  <td class="good">✓ 100% tuyo (te lo llevás)</td>
+                  <td class="bad">× Comodato</td>
+                </tr>
+                <tr>
+                  <td><strong>Instalación</strong></td>
+                  <td class="good">✓ Limpia y en horas</td>
+                  <td class="bad">× Contratos largos</td>
+                </tr>
+                <tr>
+                  <td><strong>Soporte</strong></td>
+                  <td class="good">✓ Directo en Soriano</td>
+                  <td class="bad">× Tercerizado</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALCULADORA DE AHORRO -->
+    <section id="ahorro">
+      <div class="container">
+        <div class="calc-box">
+          <div>
+            <span class="section-kicker">Calculadora de Ahorro</span>
+            <h2 class="section-title" style="font-size:clamp(1.65rem,3vw,2.3rem);">¿Cuánto te ahorrás al no pagar <span class="text-gradient">abono mensual?</span></h2>
+            <p class="section-sub" style="margin-bottom:0;">
+              Deslizá el valor aproximado de una cuota mensual de monitoreo tradicional y mirá cuánto dinero queda en tu bolsillo siendo dueño de tu propio sistema.
+            </p>
+
+            <div class="slider-wrap">
+              <div class="slider-header">
+                <label for="feeSlider" style="font-size:0.88rem;color:var(--ice-dim);font-weight:600;">Cuota mensual de monitoreo tradicional:</label>
+                <span class="slider-value" id="feeDisplay">$ 2.600 / mes</span>
+              </div>
+              <input id="feeSlider" type="range" min="1500" max="5000" step="100" value="2600" />
+            </div>
+            <p style="font-size:0.78rem;color:var(--muted);">
+              * Cálculo referencial en pesos uruguayos sin sumar reajustes anuales por IPC que suelen aplicar las empresas de monitoreo.
+            </p>
+          </div>
+
+          <div>
+            <div class="calc-results">
+              <div class="calc-tile">
+                <div class="calc-period">En 1 año</div>
+                <div class="calc-amount" id="save1">$ 31.200</div>
+                <div class="calc-caption">Ahorrados en cuotas</div>
+              </div>
+              <div class="calc-tile">
+                <div class="calc-period">En 3 años</div>
+                <div class="calc-amount" id="save3">$ 93.600</div>
+                <div class="calc-caption">Ahorrados en cuotas</div>
+              </div>
+              <div class="calc-tile highlight">
+                <div class="calc-period">En 5 años</div>
+                <div class="calc-amount" id="save5">$ 156.000</div>
+                <div class="calc-caption">100% en tu bolsillo</div>
+              </div>
+            </div>
+            <div style="margin-top:18px;display:flex;justify-content:flex-end;">
+              <button class="btn btn-primary btn-sm" onclick="openAssistant('Quiero cotizar sistema sin abono')">Pedir mi presupuesto sin abonos →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COBERTURA INTERACTIVA (PLANOS MERCEDES) -->
+    <section id="espacios">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Cobertura Interactiva</span>
+          <h2 class="section-title">Pensado para <span class="text-gradient">tu espacio.</span></h2>
+          <p class="section-sub">Elegí el tipo de propiedad y tocá cada punto del plano para ver cómo distribuimos sensores, Teclado Combi y cámaras en Mercedes y Soriano.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Tipo de propiedad">
+          <button class="tab-btn active" role="tab" aria-selected="true" onclick="selectSpace('casa', this)">Casa</button>
+          <button class="tab-btn" role="tab" aria-selected="false" onclick="selectSpace('apartamento', this)">Apartamento</button>
+          <button class="tab-btn" role="tab" aria-selected="false" onclick="selectSpace('comercio', this)">Comercio</button>
+        </div>
+
+        <div class="plan-grid">
+          <div class="blueprint-stage">
+            <svg id="blueprintSvg" class="blueprint-svg" viewBox="0 0 540 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Plano interactivo de cobertura"></svg>
+          </div>
+
+          <div class="plan-info">
+            <div>
+              <span class="card-tag" id="planSpaceTag">Plano · Casa</span>
+              <h3 id="planPointTitle" style="font-size:1.35rem;margin-bottom:8px;">Teclado Combi RFID en Acceso</h3>
+              <p id="planPointDesc" style="color:var(--ice-dim);font-size:0.94rem;">Ubicado junto a la puerta principal para armar y desarmar con código, llavero Tag o tarjeta Pass en segundos.</p>
+              <div class="point-pills" id="planPills"></div>
+            </div>
+
+            <div>
+              <p id="planSummary" style="font-size:0.86rem;color:var(--muted);margin-bottom:14px;">Cobertura recomendada para casas, frentes y patios en Mercedes y Soriano.</p>
+              <a id="planCta" class="btn btn-primary" style="width:100%;" target="_blank" rel="noopener" href="https://wa.me/59893519215?text=Hola%20NCM%2C%20quisiera%20cotizar%20seguridad%20para%20mi%20Casa.">
+                Cotizar para mi Casa
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÁREA PROTEGIDA -->
+    <section id="disuasion">
+      <div class="container">
+        <div class="sign-grid">
+          <div class="plaque-mockup">
+            <div class="plaque-top">Sistema Inteligente Activo</div>
+            <div class="plaque-title">ÁREA PROTEGIDA</div>
+            <div class="plaque-badges">
+              <span>ALARMA AJAX / PARADOX</span>
+              <span>VIDEOVIGILANCIA 24/7</span>
+              <span>ANTI-INHIBIDORES</span>
+            </div>
+            <div class="plaque-footer">NCM SEGURIDAD INTEGRAL · MERCEDES · SORIANO</div>
+          </div>
+
+          <div>
+            <span class="section-kicker">Área Protegida</span>
+            <h2 class="section-title" style="font-size:clamp(1.7rem,3vw,2.35rem);">Tu fachada ya avisa que <span class="text-gradient">está protegida.</span></h2>
+            <p class="section-sub" style="margin-bottom:18px;">Señalización disuasoria de alta visibilidad incluida en cada sistema completo instalado en Mercedes y Soriano.</p>
+            <ul class="check-list">
+              <li>Identificación clara en frentes, accesos, portones y vidrieras</li>
+              <li>Aviso visible de alerta inmediata, videovigilancia y protección anti-inhibidores</li>
+              <li>Incluido sin costo en sistemas completos instalados</li>
+            </ul>
+            <div class="hero-ctas" style="margin-bottom:0;">
+              <button class="btn btn-primary btn-sm" onclick="openAssistant('Consultar instalación con cartel disuasorio')">Consultar instalación</button>
+              <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/59893519215?text=Hola%20NCM%2C%20quisiera%20consultar%20por%20la%20instalaci%C3%B3n%20de%20un%20sistema%20de%20seguridad.">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUIPAMIENTO CERTIFICADO -->
+    <section id="marcas">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Equipamiento Certificado</span>
+          <h2 class="section-title">Solo marcas <span class="text-gradient">especializadas.</span></h2>
+          <p class="section-sub">Hardware líder con garantía oficial e instalación profesional, sin abonos mensuales obligatorios.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-tag">Alarmas Inalámbricas · Exclusiva</span>
+            <h3>Ajax</h3>
+            <p>Protocolo cifrado Jeweller con detección anti-inhibidores, alcance de hasta 2.000 m en espacio abierto, batería interna de hasta 15 h, sensores con autonomía de 4 a 7 años y Teclado Combi RFID.</p>
+            <div style="margin-top:auto;padding-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-glass btn-sm" onclick="openEquipmentModal('ajax')">Ver detalle técnico</button>
+              <button class="btn btn-wa btn-sm" onclick="openAssistant('Alarma inalámbrica Ajax')">Consultar</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">Alarmas Cableadas</span>
+            <h3>Paradox</h3>
+            <p>Centrales serie Spectra SP (SP4000 / SP5500+) con sensores digitales cableados NV5, teclados K10H, respaldo por batería de gel 12V y módulo IP180 opcional para control desde tu celular.</p>
+            <div style="margin-top:auto;padding-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-glass btn-sm" onclick="openEquipmentModal('paradox')">Ver detalle técnico</button>
+              <button class="btn btn-wa btn-sm" onclick="openAssistant('Alarma cableada Paradox')">Consultar</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">Videovigilancia · PoE y Wi-Fi</span>
+            <h3>Hikvision, Dahua &amp; Ezviz</h3>
+            <p>Sistemas cableados PoE con NVR y disco rígido dedicado para grabación continua 24/7, además de cámaras Wi-Fi con visión nocturna a color y visualización en vivo desde tu celular.</p>
+            <div style="margin-top:auto;padding-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-glass btn-sm" onclick="openEquipmentModal('cctv')">Ver detalle técnico</button>
+              <button class="btn btn-wa btn-sm" onclick="openAssistant('Videovigilancia 24/7')">Consultar</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIMULADOR DE RESPUESTA -->
+    <section id="respuesta">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Simulador</span>
+          <h2 class="section-title">Probá cómo <span class="text-gradient">responde.</span></h2>
+          <p class="section-sub">Tocá un escenario real para comprobar cómo reacciona tu sistema NCM en cada situación crítica.</p>
+        </div>
+
+        <div class="sim-buttons">
+          <button class="sim-btn active" onclick="selectScenario('luz', this)">
+            <strong>⚡ Corte de luz</strong>
+            <span>Respaldo eléctrico</span>
+          </button>
+          <button class="sim-btn" onclick="selectScenario('internet', this)">
+            <strong>📶 Falla de internet</strong>
+            <span>Enlace 4G y sirena</span>
+          </button>
+          <button class="sim-btn" onclick="selectScenario('intrusion', this)">
+            <strong>🚨 Intrusión</strong>
+            <span>Detección y alerta</span>
+          </button>
+          <button class="sim-btn" onclick="selectScenario('mascotas', this)">
+            <strong>🐾 Mascotas</strong>
+            <span>Sin falsos disparos</span>
+          </button>
+        </div>
+
+        <div class="sim-panel">
+          <span class="card-tag" id="simTag">Respaldo eléctrico</span>
+          <h3 id="simTitle" style="font-size:1.45rem;margin-bottom:8px;">Batería interna y sensores a pila</h3>
+          <p id="simDesc" style="color:var(--ice-dim);max-width:720px;">La central conserva batería propia de hasta 15 horas y los sensores siguen operando sin energía eléctrica. Además, recibís una notificación inmediata en tu celular avisando el corte de UTE.</p>
+          <div class="sim-metrics" id="simMetrics">
+            <div class="sim-metric"><small>Central</small><strong>Batería interna (hasta 15 h)</strong></div>
+            <div class="sim-metric"><small>Sensores</small><strong>Pilas de larga duración (4 a 7 años)</strong></div>
+            <div class="sim-metric"><small>Aviso</small><strong>Alerta instantánea al celular</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Dudas rápidas</span>
+          <h2 class="section-title">Preguntas <span class="text-gradient">frecuentes.</span></h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              <span>¿Hay que pagar abonos mensuales?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a" style="max-height:220px;">
+              <div class="faq-a-inner">No. Tanto en alarmas inalámbricas Ajax y cableadas Paradox como en cámaras IP con NVR, el equipo es 100% tuyo y no tiene abonos mensuales obligatorios ni cuotas de nube.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              <span>¿Con qué marcas trabajan?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">En alarmas inalámbricas trabajamos exclusivamente con <strong>Ajax</strong> como única línea inalámbrica. En alarmas cableadas instalamos <strong>Paradox</strong>. En videovigilancia trabajamos con <strong>Hikvision, Dahua y Ezviz</strong>.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              <span>¿También instalan cámaras de videovigilancia con grabador?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">Sí. Instalamos videovigilancia cableada PoE o Wi-Fi en Hikvision, Dahua y Ezviz, con grabador NVR y disco rígido dedicado para grabación continua 24/7, opciones con visión nocturna a color y acceso en vivo desde tu celular o monitor local.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              <span>¿Cuánto demora la instalación y hay que romper paredes?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">Las alarmas inalámbricas Ajax se instalan en 3 a 4 horas sin cables a la vista ni polvo; si alquilás, te llevás tu equipo cuando te mudes. La línea cableada Paradox se instala aprovechando ductos existentes o canalización prolija.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              <span>¿Qué garantía y beneficios de postventa incluye?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">Incluimos 1 año de garantía en equipos nuevos, 6 meses en instalación, visita técnica sin costo a los 6 meses y opción de 1.er cambio de pilas incluido para tu tranquilidad.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              <span>¿Qué pasa si se corta la luz o internet?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">La central Ajax cuenta con batería interna de respaldo y los sensores funcionan a pilas; además, con chip 4G seguís recibiendo alertas aunque se caiga el Wi-Fi o la fibra óptica. En videovigilancia, el NVR graba en disco local y podés sumar respaldo UPS.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZONA DE ATENCIÓN -->
+    <section id="zona" style="padding-top:20px;">
+      <div class="container">
+        <div class="zone-card">
+          <div>
+            <span class="section-kicker">Zona de atención</span>
+            <h2 style="font-size:1.7rem;margin-bottom:6px;">Mercedes, Soriano y zonas cercanas</h2>
+            <p style="color:var(--ice-dim);">Atención personalizada con cita previa, relevamiento y visitas técnicas a domicilio.</p>
+          </div>
+          <div class="hero-ctas" style="margin-bottom:0;">
+            <a class="btn btn-glass btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mercedes,+Soriano,+Uruguay">📍 Ver en Maps</a>
+            <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/59893519215">📞 093 519 215</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section style="padding-top:16px;">
+      <div class="container">
+        <div class="final-cta">
+          <span class="section-kicker">Presupuesto sin cargo</span>
+          <h2>¿Recibimos <span class="text-gradient">2027</span> con tu espacio protegido?</h2>
+          <p>Aprovechá el 15% OFF por pago contado o transferencia hasta el 10/12/2026 o escribinos directo por WhatsApp para cotizar a medida.</p>
+          <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+            <button class="btn btn-primary" onclick="openAssistant('promo')">Reservar 15% OFF</button>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/59893519215?text=Hola%20NCM%2C%20quisiera%20recibir%20asesoramiento%20y%20cotizaci%C3%B3n%20para%20mi%20propiedad.">Consultar por WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;display:block;margin-bottom:6px;">NCM Seguridad Integral</strong>
+          <p style="color:var(--ice-dim);font-size:0.9rem;">Mercedes, Soriano y zonas cercanas. Atención con cita previa y visitas técnicas a domicilio.</p>
+        </div>
+        <ul class="footer-list">
+          <li><a href="tel:+59893519215">📞 093 519 215</a></li>
+          <li>RUT 221158750018</li>
+          <li><a href="mailto:ncmseguridadintegral@gmail.com">ncmseguridadintegral@gmail.com</a></li>
+          <li><a target="_blank" rel="noopener" href="https://www.instagram.com/ncm.seguridad/">@ncm.seguridad</a></li>
+        </ul>
+      </div>
+
+      <div class="terms-box">
+        <button class="terms-toggle" onclick="toggleTerms()">Términos, Garantía y Privacidad ▾</button>
+        <div class="terms-content" id="termsContent">
+          <p><strong>Titular:</strong> NCM Seguridad Integral (RUT 221158750018), atención en Mercedes, Soriano y zonas cercanas. Contacto: ncmseguridadintegral@gmail.com · 093 519 215 · @ncm.seguridad.</p>
+          <p><strong>Presupuestos y alcance:</strong> Las configuraciones presentadas en este sitio son referenciales. Cada instalación o servicio técnico se cotiza por escrito según el relevamiento de la propiedad, con validez de 10 días corridos, y comienza con la confirmación del cliente.</p>
+          <p><strong>Pagos y financiación:</strong> Contado, transferencia (con beneficios promocionales vigentes en sistemas completos) o financiación de hasta 12 cuotas con Mercado Pago según condiciones informadas en el presupuesto. Comercializamos únicamente sistemas completos con instalación incluida.</p>
+          <p><strong>Autogestión y responsabilidad:</strong> Sistemas sin abono mensual obligatorio; no incluyen monitoreo 24/7 por defecto. La conectividad a internet/red celular y permisos del inmueble corren por cuenta del cliente.</p>
+          <p><strong>Garantía y retracto:</strong> 1 año en equipos nuevos y 6 meses en instalación, más visita técnica sin costo a los 6 meses y opción de 1.er cambio de pilas incluido. Derecho de retracto de 5 días hábiles en contrataciones a distancia según Ley N° 17.250 (art. 16).</p>
+          <p><strong>Privacidad y marcas:</strong> Datos tratados bajo Ley N° 18.331 únicamente para presupuestos, instalaciones y soporte. Las marcas citadas (Ajax, Paradox, Hikvision, Dahua y Ezviz) son descriptivas de los equipos instalados o asistidos.</p>
+        </div>
+        <p style="margin-top:8px;">© <span id="yearSpan">2026</span> NCM Seguridad Integral. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING ASSISTANT TRIGGER -->
+  <button class="fab-assistant" onclick="openAssistant()" aria-label="Abrir Asistente NCM">
+    <span>💬</span>
+    <span class="fab-label">¡Hola! ¿Te ayudo a elegir tu sistema?</span>
+  </button>
+
+  <!-- EQUIPMENT DETAIL MODAL -->
+  <div class="modal-backdrop" id="equipModal" onclick="if(event.target===this) closeEquipModal()">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="equipModalTitle">
+      <div class="modal-head">
+        <div>
+          <span class="card-tag" id="equipModalTag" style="margin-bottom:4px;display:block;">Detalle del equipo</span>
+          <h3 id="equipModalTitle">Equipamiento</h3>
+        </div>
+        <button class="modal-close" onclick="closeEquipModal()" aria-label="Cerrar">×</button>
+      </div>
+      <p id="equipModalDesc" style="color:var(--ice-dim);font-size:0.94rem;margin-bottom:16px;"></p>
+      <ul class="check-list" id="equipModalList"></ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
+        <button class="btn btn-glass btn-sm" onclick="closeEquipModal()">Cerrar</button>
+        <a id="equipModalWa" class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="#">Consultar este equipo</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE ASSISTANT MODAL -->
+  <div class="modal-backdrop" id="assistantModal" onclick="if(event.target===this) closeAssistant()">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="assistantTitle">
+      <div class="modal-head">
+        <div>
+          <span class="card-tag" style="margin-bottom:4px;display:block;">En línea · Consulta rápida a medida</span>
+          <h3 id="assistantTitle">Asistente NCM</h3>
+        </div>
+        <button class="modal-close" onclick="closeAssistant()" aria-label="Cerrar">×</button>
+      </div>
+      <div id="assistantBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const WA_BASE = "https://wa.me/59893519215?text=";
+
+    /* Mobile Menu */
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    menuToggle.addEventListener("click", () => {
+      const open = mobileDrawer.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+    });
+    function closeMobileMenu() {
+      mobileDrawer.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+
+    /* Hero Interactive Phone + RFID Keypad Simulator */
+    let currentArmed = true;
+    function setPhoneState(state) {
+      const badge = document.getElementById("phoneBadge");
+      const title = document.getElementById("phoneTitle");
+      const desc = document.getElementById("phoneDesc");
+      const led = document.getElementById("kpLed");
+      ["btnArm", "btnDisarm", "btnNight", "btnPanic"].forEach(id => document.getElementById(id).classList.remove("active"));
+      badge.className = "status-badge";
+
+      if (state === "armed") {
+        currentArmed = true;
+        document.getElementById("btnArm").classList.add("active");
+        badge.textContent = "● Sistema Armado";
+        title.textContent = "Protección Total Activa";
+        desc.textContent = "Hub 2 (4G) en línea · Todos los sensores activos y aviso inmediato en tu celular.";
+        led.setAttribute("fill", "#10b981");
+      } else if (state === "disarmed") {
+        currentArmed = false;
+        document.getElementById("btnDisarm").classList.add("active");
+        badge.classList.add("disarmed");
+        badge.textContent = "○ Sistema Desarmado";
+        title.textContent = "Acceso Habilitado";
+        desc.textContent = "Podés circular libremente. La central sigue monitoreando corte de luz, señal y sabotaje.";
+        led.setAttribute("fill", "#38bdf8");
+      } else if (state === "night") {
+        currentArmed = true;
+        document.getElementById("btnNight").classList.add("active");
+        badge.classList.add("night");
+        badge.textContent = "☾ Modo Noche";
+        title.textContent = "Perímetro Protegido";
+        desc.textContent = "Aberturas y zonas exteriores activas mientras descansás tranquilo dentro de tu casa.";
+        led.setAttribute("fill", "#a78bfa");
+      } else if (state === "panic") {
+        currentArmed = true;
+        document.getElementById("btnPanic").classList.add("active");
+        badge.classList.add("alert");
+        badge.textContent = "▲ Alerta de Pánico";
+        title.textContent = "Sirena Activada (113 dB)";
+        desc.textContent = "Disuasión sonora inmediata + notificación prioritaria enviada a todos los usuarios autorizados.";
+        led.setAttribute("fill", "#fb7185");
+      }
+    }
+
+    function tapRfid() {
+      const next = currentArmed ? "disarmed" : "armed";
+      setPhoneState(next);
+      const desc = document.getElementById("phoneDesc");
+      desc.textContent = next === "armed"
+        ? "✔ Tarjeta/Tag RFID leída en Teclado Combi · Sistema armado en 1 segundo."
+        : "✔ Tarjeta/Tag RFID leída en Teclado Combi · Acceso habilitado sin necesidad de celular.";
+    }
+
+    /* Live Countdown to Dec 10, 2026 23:59:59 -03:00 */
+    const promoDeadline = new Date("2026-12-10T23:59:59-03:00").getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = promoDeadline - now;
+      if (diff <= 0) {
+        document.getElementById("countdownLabel").textContent = "Próximamente nueva promoción especial de fin de año";
+        ["cdDays", "cdHours", "cdMins", "cdSecs"].forEach(id => document.getElementById(id).textContent = "00");
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById("cdDays").textContent = String(d).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(s).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* Savings Calculator */
+    const feeSlider = document.getElementById("feeSlider");
+    function formatUYU(num) {
+      return "$ " + num.toLocaleString("es-UY");
+    }
+    function updateCalculator() {
+      const monthly = Number(feeSlider.value);
+      document.getElementById("feeDisplay").textContent = formatUYU(monthly) + " / mes";
+      document.getElementById("save1").textContent = formatUYU(monthly * 12);
+      document.getElementById("save3").textContent = formatUYU(monthly * 36);
+      document.getElementById("save5").textContent = formatUYU(monthly * 60);
+    }
+    feeSlider.addEventListener("input", updateCalculator);
+    updateCalculator();
+
+    /* Interactive Floor Plans */
+    const spacesData = {
+      casa: {
+        label: "Casa",
+        summary: "Cobertura recomendada para casas, frentes y patios en Mercedes y Soriano.",
+        rooms: [
+          { x: 40, y: 36, w: 220, h: 130, name: "Living / Acceso" },
+          { x: 260, y: 36, w: 240, h: 130, name: "Cocina / Fondo" },
+          { x: 40, y: 166, w: 280, h: 118, name: "Dormitorios" },
+          { x: 320, y: 166, w: 180, h: 118, name: "Patio / Garage" }
+        ],
+        points: [
+          { id: "kp", x: 115, y: 58, label: "Teclado Combi RFID", title: "Teclado Combi RFID en Acceso", desc: "Ubicado junto a la puerta principal para armar y desarmar con código, llavero Tag o tarjeta Pass sin sacar el celular." },
+          { id: "door", x: 52, y: 98, label: "DoorProtect", title: "Sensor Magnético DoorProtect", desc: "Detecta la apertura de la puerta principal al instante y dispara la alerta antes de que alguien ingrese." },
+          { id: "hub", x: 215, y: 145, label: "Hub 2 (4G)", title: "Central Ajax Hub 2 (4G)", desc: "Instalada en punto protegido con enlace Ethernet + doble SIM 4G y batería interna de hasta 15 horas." },
+          { id: "pir", x: 375, y: 96, label: "MotionProtect", title: "Sensores de Movimiento Interior", desc: "Cobertura estratégica de ambientes con inmunidad a mascotas para evitar falsos disparos." },
+          { id: "siren", x: 455, y: 42, label: "StreetSiren", title: "Sirena Exterior StreetSiren", desc: "Disuasión potente de 113 dB con flash LED visible desde la calle para alertar de inmediato." },
+          { id: "cam", x: 420, y: 235, label: "Cámara IP", title: "Cámara Exterior ColorVu / NVR", desc: "Visión nocturna a color en patio y garage con grabación local 24/7 sin pagos mensuales de nube." }
+        ]
+      },
+      apartamento: {
+        label: "Apartamento",
+        summary: "Instalación limpia en horas sin cables a la vista ni perforaciones innecesarias. Si alquilás, te llevás tu equipo.",
+        rooms: [
+          { x: 70, y: 44, w: 210, h: 224, name: "Living / Comedor" },
+          { x: 280, y: 44, w: 190, h: 112, name: "Dormitorio" },
+          { x: 280, y: 156, w: 190, h: 112, name: "Balcón / Cocina" }
+        ],
+        points: [
+          { id: "kp", x: 130, y: 74, label: "Teclado Combi RFID", title: "Teclado Combi RFID junto a la entrada", desc: "Armado rápido al salir y desarmado inmediato con tarjeta o llavero RFID al volver a tu apartamento." },
+          { id: "door", x: 78, y: 120, label: "DoorProtect", title: "Magnético en Puerta Principal", desc: "Protección inmediata de la entrada principal con aviso directo en la app Ajax." },
+          { id: "pir", x: 220, y: 195, label: "MotionProtect", title: "Detección Interior Inteligente", desc: "Cubre el living y pasillos sin molestar a tus mascotas, con pilas de 4 a 7 años de autonomía." },
+          { id: "siren", x: 365, y: 95, label: "HomeSiren", title: "Sirena Interior HomeSiren", desc: "Disuasión acústica compacta y elegante, ideal para apartamentos y edificios." },
+          { id: "cam", x: 415, y: 215, label: "Cámara Wi-Fi", title: "Cámara Interior / Balcón", desc: "Verificación en vivo desde tu celular con audio bidireccional y grabación local." }
+        ]
+      },
+      comercio: {
+        label: "Comercio",
+        summary: "Protección para vidrieras, caja y depósito con fotoverificación instantánea y control por usuario en Teclado Combi.",
+        rooms: [
+          { x: 44, y: 40, w: 280, h: 145, name: "Salón / Vidriera" },
+          { x: 324, y: 40, w: 172, h: 145, name: "Caja / Administración" },
+          { x: 44, y: 185, w: 452, h: 98, name: "Depósito / Acceso Trasero" }
+        ],
+        points: [
+          { id: "kp", x: 110, y: 72, label: "Teclado Combi RFID", title: "Control de Acceso para Personal", desc: "Asigná códigos, tarjetas o llaveros individuales para saber exactamente quién arma y desarma el local." },
+          { id: "pircam", x: 395, y: 110, label: "MotionCam", title: "Fotoverificación MotionCam", desc: "Ante un disparo, recibís una secuencia de fotos en segundos en tu celular para verificar qué ocurre en el local." },
+          { id: "door", x: 56, y: 125, label: "DoorProtect", title: "Protección de Vidriera y Accesos", desc: "Control de apertura en puerta principal y acceso trasero del depósito." },
+          { id: "siren", x: 245, y: 46, label: "StreetSiren", title: "Sirena Exterior + Cartel NCM", desc: "Máxima disuasión en fachada comercial con flash LED y señalización de área protegida." },
+          { id: "nvr", x: 380, y: 235, label: "CCTV PoE + NVR", title: "Cámaras PoE con Grabación 24/7", desc: "Registro continuo en disco rígido dedicado sobre caja, salón y depósito, accesible desde tu celular." }
+        ]
+      }
+    };
+
+    let currentSpace = "casa";
+    function selectSpace(spaceKey, btnEl) {
+      currentSpace = spaceKey;
+      document.querySelectorAll(".tabs .tab-btn").forEach(b => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      if (btnEl) {
+        btnEl.classList.add("active");
+        btnEl.setAttribute("aria-selected", "true");
+      }
+      renderSpace(spaceKey, 0);
+    }
+
+    function renderSpace(spaceKey, activeIndex) {
+      const data = spacesData[spaceKey];
+      const svg = document.getElementById("blueprintSvg");
+      let markup = `<rect x="16" y="16" width="508" height="288" rx="16" fill="#09101d" stroke="rgba(52,245,197,0.22)" stroke-width="1.5"/>`;
+      data.rooms.forEach(r => {
+        markup += `
+          <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="8" fill="rgba(56,189,248,0.04)" stroke="rgba(203,226,255,0.22)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="${r.x + 12}" y="${r.y + 22}" fill="#7b90ab" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">${r.name}</text>
+        `;
+      });
+
+      data.points.forEach((pt, idx) => {
+        const isAct = idx === activeIndex;
+        markup += `
+          <g class="hotspot-node ${isAct ? "active" : ""}" onclick="renderSpace('${spaceKey}', ${idx})">
+            <circle class="hs-ring" cx="${pt.x}" cy="${pt.y}" r="${isAct ? 17 : 13}" fill="${isAct ? "rgba(52,245,197,0.18)" : "rgba(56,189,248,0.12)"}" stroke="${isAct ? "#34f5c5" : "#38bdf8"}" stroke-width="${isAct ? 2.5 : 1.5}"/>
+            <circle class="hs-core" cx="${pt.x}" cy="${pt.y}" r="5.5" fill="${isAct ? "#34f5c5" : "#f0f7ff"}"/>
+            <text x="${pt.x}" y="${pt.y + 28}" text-anchor="middle" fill="${isAct ? "#34f5c5" : "#cbd5e1"}" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">${pt.label}</text>
+          </g>
+        `;
+      });
+      svg.innerHTML = markup;
+
+      const pt = data.points[activeIndex];
+      document.getElementById("planSpaceTag").textContent = "Plano · " + data.label;
+      document.getElementById("planPointTitle").textContent = pt.title;
+      document.getElementById("planPointDesc").textContent = pt.desc;
+      document.getElementById("planSummary").textContent = data.summary;
+      const cta = document.getElementById("planCta");
+      cta.textContent = "Cotizar para mi " + data.label;
+      cta.href = WA_BASE + encodeURIComponent(`Hola NCM, estuve viendo el plano interactivo y quisiera cotizar un sistema para mi ${data.label}.`);
+
+      const pillsWrap = document.getElementById("planPills");
+      pillsWrap.innerHTML = data.points.map((p, idx) =>
+        `<button class="point-pill ${idx === activeIndex ? "active" : ""}" onclick="renderSpace('${spaceKey}', ${idx})">${p.label}</button>`
+      ).join("");
+    }
+    renderSpace("casa", 0);
+
+    /* Response Simulator */
+    const scenarios = {
+      luz: {
+        tag: "Respaldo eléctrico",
+        title: "Batería interna y sensores a pila",
+        desc: "La central conserva batería propia de hasta 15 horas y los sensores siguen operando sin energía eléctrica. Recibís una notificación inmediata en tu celular avisando el corte de UTE.",
+        metrics: [
+          ["Central", "Batería interna (hasta 15 h)"],
+          ["Sensores", "Pilas larga vida (4 a 7 años)"],
+          ["Aviso", "Alerta inmediata al celular"]
+        ]
+      },
+      internet: {
+        tag: "Enlace y sirena",
+        title: "Respaldo 4G automático y disuasión local",
+        desc: "Si se cae tu conexión Wi-Fi o fibra óptica, la central Ajax cambia automáticamente a la red celular 4G (SIM) para seguir enviando alertas. Además, las sirenas locales siguen operando al 100%.",
+        metrics: [
+          ["Comunicación", "Ethernet + respaldo 4G"],
+          ["Protección", "Detección anti-inhibidores"],
+          ["Sirena", "Disuasión local independiente"]
+        ]
+      },
+      intrusion: {
+        tag: "Detección y alerta",
+        title: "Respuesta en milisegundos y fotoverificación",
+        desc: "Ante una apertura forzada o movimiento no autorizado, la sirena exterior suena a 113 dB con flash LED y recibís la alerta en tu celular al instante indicando la zona exacta (y fotos si tenés MotionCam).",
+        metrics: [
+          ["Velocidad", "Alarma en fracciones de segundo"],
+          ["Disuasión", "Sirena 113 dB + flash LED"],
+          ["Control", "Notificación exacta por zona"]
+        ]
+      },
+      mascotas: {
+        tag: "Sin falsos disparos",
+        title: "Algoritmo inteligente inmune a mascotas",
+        desc: "Los sensores MotionProtect analizan la firma térmica y el desplazamiento, ignorando mascotas de hasta 20 kg y 50 cm de altura para que tu casa quede protegida sin falsas alarmas.",
+        metrics: [
+          ["Inmunidad", "Mascotas hasta 20 kg / 50 cm"],
+          ["Precisión", "Compensación térmica digital"],
+          ["Tranquilidad", "Cero disparos molestos"]
+        ]
+      }
+    };
+
+    function selectScenario(key, btnEl) {
+      document.querySelectorAll(".sim-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      const s = scenarios[key];
+      document.getElementById("simTag").textContent = s.tag;
+      document.getElementById("simTitle").textContent = s.title;
+      document.getElementById("simDesc").textContent = s.desc;
+      document.getElementById("simMetrics").innerHTML = s.metrics
+        .map(m => `<div class="sim-metric"><small>${m[0]}</small><strong>${m[1]}</strong></div>`)
+        .join("");
+    }
+
+    /* FAQ Accordion */
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const body = item.querySelector(".faq-a");
+      const isOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item").forEach(i => {
+        i.classList.remove("open");
+        i.querySelector(".faq-a").style.maxHeight = null;
+      });
+      if (!isOpen) {
+        item.classList.add("open");
+        body.style.maxHeight = body.scrollHeight + "px";
+      }
+    }
+
+    /* Terms Toggle */
+    function toggleTerms() {
+      document.getElementById("termsContent").classList.toggle("open");
+    }
+
+    /* Equipment Detail Modal */
+    const equipDetails = {
+      ajax: {
+        tag: "Alarmas Inalámbricas · Línea Exclusiva",
+        title: "Sistemas Inalámbricos Ajax",
+        desc: "Nuestra única línea inalámbrica por confiabilidad, diseño europeo y seguridad real sin abonos mensuales.",
+        bullets: [
+          "Protocolo cifrado Jeweller con detección anti-inhibidores y alcance hasta 2.000 m",
+          "Central Hub 2 (4G) o Hub 2 Plus (Wi-Fi + Ethernet + doble SIM) con batería hasta 15 h",
+          "Teclado Inalámbrico Combi con lector RFID para tarjetas Pass y llaveros Tag",
+          "Sensores MotionProtect con autonomía de 4 a 7 años y opción MotionCam con fotoverificación",
+          "Instalación limpia en 3 a 4 horas sin cables ni polvo"
+        ],
+        wa: "Hola NCM, quiero consultar detalles y cotización de una alarma inalámbrica Ajax con Teclado Combi."
+      },
+      paradox: {
+        tag: "Alarmas Cableadas",
+        title: "Sistemas Cableados Paradox",
+        desc: "Estabilidad comprobada en instalaciones cableadas con respaldo de batería 12V y control opcional desde tu celular.",
+        bullets: [
+          "Centrales profesionales serie Spectra SP (SP4000 / SP5500+)",
+          "Sensores digitales cableados NV5 de alta precisión",
+          "Teclados cableados K10H y sirena de alta potencia",
+          "Respaldo eléctrico mediante batería de gel 12V",
+          "Módulo IP180 opcional para gestionar tu alarma desde el celular sin abono mensual"
+        ],
+        wa: "Hola NCM, quiero consultar detalles y cotización de una alarma cableada Paradox."
+      },
+      cctv: {
+        tag: "Videovigilancia 24/7",
+        title: "Cámaras IP Hikvision, Dahua y Ezviz",
+        desc: "Grabación local continua y acceso en vivo desde cualquier lugar sin pagar mensualidades en la nube.",
+        bullets: [
+          "Sistemas cableados PoE con grabador NVR y disco rígido dedicado 24/7",
+          "Cámaras Wi-Fi Ezviz, Hikvision y Dahua para soluciones rápidas y puntuales",
+          "Opciones con visión nocturna a color y detección inteligente de personas/vehículos",
+          "Visualización desde celular, tablet o monitor local",
+          "Posibilidad de sumar respaldo UPS ante cortes de energía"
+        ],
+        wa: "Hola NCM, quiero consultar por instalación de cámaras de seguridad (Hikvision, Dahua o Ezviz)."
+      }
+    };
+
+    function openEquipmentModal(key) {
+      const d = equipDetails[key];
+      document.getElementById("equipModalTag").textContent = d.tag;
+      document.getElementById("equipModalTitle").textContent = d.title;
+      document.getElementById("equipModalDesc").textContent = d.desc;
+      document.getElementById("equipModalList").innerHTML = d.bullets.map(b => `<li>${b}</li>`).join("");
+      document.getElementById("equipModalWa").href = WA_BASE + encodeURIComponent(d.wa);
+      document.getElementById("equipModal").classList.add("open");
+    }
+    function closeEquipModal() {
+      document.getElementById("equipModal").classList.remove("open");
+    }
+
+    /* Interactive Guided Assistant */
+    const assistantState = { step: 0, property: "", system: "", extra: "", promo: false };
+
+    function openAssistant(preset = "") {
+      assistantState.step = 0;
+      assistantState.property = "";
+      assistantState.system = "";
+      assistantState.extra = "";
+      assistantState.promo = preset === "promo";
+      if (preset && preset !== "promo") {
+        assistantState.system = preset;
+      }
+      renderAssistant();
+      document.getElementById("assistantModal").classList.add("open");
+    }
+    function closeAssistant() {
+      document.getElementById("assistantModal").classList.remove("open");
+    }
+
+    function renderAssistant() {
+      const body = document.getElementById("assistantBody");
+      if (assistantState.step === 0) {
+        body.innerHTML = `
+          <p style="color:var(--ice-dim);font-size:0.94rem;">${assistantState.promo ? "¡Excelente! Reservemos tu consulta con el 15% OFF contado/transferencia. " : ""}Contame en 3 toques qué necesitás proteger para prepararte la mejor opción:</p>
+          <p style="margin-top:14px;font-weight:700;">1. ¿Qué espacio querés proteger?</p>
+          <div class="option-grid">
+            <button class="opt-btn ${assistantState.property==='Casa'?'selected':''}" onclick="pickProp('Casa')">🏠 Casa</button>
+            <button class="opt-btn ${assistantState.property==='Apartamento'?'selected':''}" onclick="pickProp('Apartamento')">🏢 Apartamento</button>
+            <button class="opt-btn ${assistantState.property==='Comercio / Local'?'selected':''}" onclick="pickProp('Comercio / Local')">🏪 Comercio / Local</button>
+            <button class="opt-btn ${assistantState.property==='Depósito / Rural'?'selected':''}" onclick="pickProp('Depósito / Rural')">📦 Depósito / Otro</button>
+          </div>
+        `;
+      } else if (assistantState.step === 1) {
+        body.innerHTML = `
+          <p style="font-weight:700;">2. ¿Qué solución te interesa?</p>
+          <div class="option-grid">
+            <button class="opt-btn ${assistantState.system==='Alarma inalámbrica Ajax'?'selected':''}" onclick="pickSys('Alarma inalámbrica Ajax')">🛡️ Alarma inalámbrica Ajax</button>
+            <button class="opt-btn ${assistantState.system==='Alarma cableada Paradox'?'selected':''}" onclick="pickSys('Alarma cableada Paradox')">🔌 Alarma cableada Paradox</button>
+            <button class="opt-btn ${assistantState.system==='Videovigilancia 24/7'?'selected':''}" onclick="pickSys('Videovigilancia 24/7')">📹 Cámaras de seguridad</button>
+            <button class="opt-btn ${assistantState.system==='Alarma + Cámaras'?'selected':''}" onclick="pickSys('Alarma + Cámaras')">⚡ Combo Alarma + Cámaras</button>
+          </div>
+          <div class="assistant-nav">
+            <button class="btn btn-glass btn-sm" onclick="assistantState.step=0; renderAssistant();">← Volver</button>
+            <button class="btn btn-glass btn-sm" onclick="openAssistant()">Reiniciar</button>
+          </div>
+        `;
+      } else if (assistantState.step === 2) {
+        body.innerHTML = `
+          <p style="font-weight:700;">3. ¿Qué prioridad o extra te gustaría incluir?</p>
+          <div class="option-grid">
+            <button class="opt-btn" onclick="pickExtra('Teclado Combi RFID + llaveros/tarjetas')">📡 Teclado Combi RFID</button>
+            <button class="opt-btn" onclick="pickExtra('Fotoverificación con cámara MotionCam')">📸 Fotoverificación (MotionCam)</button>
+            <button class="opt-btn" onclick="pickExtra('Sirena exterior + respaldo 4G')">🚨 Sirena exterior + 4G</button>
+            <button class="opt-btn" onclick="pickExtra('Asesoramiento general según presupuesto')">💬 Quiero que me asesoren</button>
+          </div>
+          <div class="assistant-nav">
+            <button class="btn btn-glass btn-sm" onclick="assistantState.step=1; renderAssistant();">← Volver</button>
+            <button class="btn btn-glass btn-sm" onclick="openAssistant()">Reiniciar</button>
+          </div>
+        `;
+      } else {
+        const msg = `Hola NCM Seguridad Integral! Quisiera solicitar asesoramiento y cotización para:
+• Propiedad: ${assistantState.property}
+• Solución: ${assistantState.system}
+• Prioridad: ${assistantState.extra}${assistantState.promo ? "\n• Quiero aprovechar la promo 15% OFF hasta el 10/12." : ""}`;
+        const url = WA_BASE + encodeURIComponent(msg);
+        body.innerHTML = `
+          <p style="font-weight:700;margin-bottom:10px;">¡Listo! Tu consulta está armada:</p>
+          <div class="assistant-summary">
+            <div><strong>Propiedad:</strong> ${assistantState.property}</div>
+            <div><strong>Solución:</strong> ${assistantState.system}</div>
+            <div><strong>Prioridad:</strong> ${assistantState.extra}</div>
+            ${assistantState.promo ? `<div style="color:var(--mint);margin-top:6px;"><strong>✓ Promo 15% OFF contado/transferencia seleccionada</strong></div>` : ""}
+          </div>
+          <a class="btn btn-primary" style="width:100%;" target="_blank" rel="noopener" href="${url}">Enviar consulta por WhatsApp →</a>
+          <div class="assistant-nav">
+            <button class="btn btn-glass btn-sm" onclick="assistantState.step=2; renderAssistant();">← Volver</button>
+            <button class="btn btn-glass btn-sm" onclick="openAssistant()">Reiniciar</button>
+          </div>
+        `;
+      }
+    }
+
+    function pickProp(val) {
+      assistantState.property = val;
+      assistantState.step = assistantState.system ? 2 : 1;
+      renderAssistant();
+    }
+    function pickSys(val) {
+      assistantState.system = val;
+      assistantState.step = 2;
+      renderAssistant();
+    }
+    function pickExtra(val) {
+      assistantState.extra = val;
+      assistantState.step = 3;
+      renderAssistant();
+    }
+
+    document.getElementById("yearSpan").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
